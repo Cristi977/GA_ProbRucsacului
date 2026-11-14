@@ -6,13 +6,21 @@ import random
 v_rucsac = 35
     #volum , valoare
 obiecte = [
-    (15,5),
-    (1,6),
-    (2,2),
-    (5,10),
-    (2,15),
-    (20,20),
-    (12,6)
+    (12, 24),  # 0
+    (7, 13),   # 1
+    (11, 23),  # 2
+    (8, 15),   # 3
+    (9, 16),   # 4
+    (15, 29),  # 5
+    (6, 11),   # 6
+    (10, 19),  # 7
+    (4, 7),    # 8
+    (13, 25),  # 9
+    (5, 10),   # 10
+    (14, 27),  # 11
+    (3, 5),    # 12
+    (16, 31),  # 13
+    (7, 14)    # 14
 ]
 
 #setarile algoritmului
@@ -31,8 +39,16 @@ def afisare_valoare_generatie(population):
 
 
 pop_size = 10
-nr_gen = 101
+nr_gen = 200
 prob_mut = 5 #5% probabilitate mucatie
+
+# Comparare ADN
+def compara(s1, s2):
+    similaritate = 0
+    for i in range(len(s1)):
+        if s1[i] == s2[i]:
+            similaritate += 1
+    return similaritate
 
 #reprezentarea individului
 #in cadrul acestei probleme, individul este un array de buleeni
@@ -58,8 +74,11 @@ def fitness(individ):
     return rez
 
 def selectia_parintilor():  # Demonstrativ! De modificat ulterior
-    p1 = population[random.randint(0, pop_size-1)] #luam random 2 parinti, nu poate fi asa, ramane momentan
-    p2 = population[random.randint(0, pop_size-1)]
+    for i in range(500):
+        p1 = population[random.randint(0, pop_size-1)] #luam random 2 parinti, nu poate fi asa, ramane momentan
+        p2 = population[random.randint(0, pop_size-1)]
+        if compara(p1, p2) <= 1: # Daca cei doi parinti sunt prea asemanatori, luam alti parinti
+            return [p1,p2]
     return [p1,p2]
 
 def recombinare(parinti):
